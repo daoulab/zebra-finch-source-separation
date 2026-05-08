@@ -1136,35 +1136,28 @@ def plot_contribution_weights_over_time(seg_logs, y_mix, sr=SR, title_prefix="")
         return None
 
     t_mid = np.asarray([x["mid_time_s"] for x in accepted_logs], dtype=float)
-    b1 = np.asarray([x.get("contribution_bird1", 0.0) for x in accepted_logs], dtype=float)
-    b2 = np.asarray([x.get("contribution_bird2", 0.0) for x in accepted_logs], dtype=float)
+
+    # Use raw source weights, not normalized contributions
+    b1 = np.asarray([x.get("raw_weight_bird1", 0.0) for x in accepted_logs], dtype=float)
+    b2 = np.asarray([x.get("raw_weight_bird2", 0.0) for x in accepted_logs], dtype=float)
+
+    # Reference line for the observed mixture
     mix_ref = np.ones_like(t_mid)
 
     fig, ax1 = plt.subplots(figsize=(11.2, 5.8))
 
-    ax1.step(t_mid, mix_ref, where="mid", linestyle="--", label="Input mixture reference weight")
-    ax1.step(t_mid, b1, where="mid", label="Bird 1 contribution weight")
-    ax1.step(t_mid, b2, where="mid", label="Bird 2 contribution weight")
-    ax1.set_ylim(-0.05, 1.08)
+    ax1.step(t_mid, mix_ref, where="mid", linestyle="--", label="Input mixture reference weight = 1")
+    ax1.step(t_mid, b1, where="mid", label="Bird 1 raw weight")
+    ax1.step(t_mid, b2, where="mid", label="Bird 2 raw weight")
+
+    ymax = max(1.05, float(np.max([np.max(b1), np.max(b2), 1.0])) * 1.10)
+    ax1.set_ylim(0, ymax)
+
     ax1.set_xlabel("Time (s)")
-    ax1.set_ylabel("Normalized contribution weight")
-    ax1.set_title(f"{title_prefix} Source contribution weights over time", pad=10)
+    ax1.set_ylabel("Raw source weight")
+    ax1.set_title(f"{title_prefix} Raw source weights over time", pad=10)
     ax1.grid(alpha=0.20, linestyle="--")
     ax1.legend(loc="upper right")
-
-    # Add a light RMS envelope of the mixture to show where vocal energy occurs.
-    win = max(1, int(0.025 * sr))
-    hop = max(1, int(0.010 * sr))
-    if len(y_mix) >= win:
-        frame_starts = np.arange(0, len(y_mix) - win + 1, hop)
-        rms = np.asarray([np.sqrt(np.mean(y_mix[i:i + win] ** 2) + 1e-12) for i in frame_starts])
-        if np.max(rms) > 0:
-            rms = rms / np.max(rms)
-        t_rms = (frame_starts + 0.5 * win) / sr
-        ax2 = ax1.twinx()
-        ax2.plot(t_rms, rms, alpha=0.25, label="Mixture normalized RMS")
-        ax2.set_ylim(0, 1.08)
-        ax2.set_ylabel("Normalized mixture RMS")
 
     fig.tight_layout()
     return fig
