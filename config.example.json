@@ -1,0 +1,8 @@
+{
+  "iso_dirs": [
+    "data/bird1_isolated",
+    "data/bird2_isolated"
+  ],
+  "mix_dir": "data/mixtures",
+  "output_root": "outputs/real_mixtures_learned_decision_hybrid"
+}
