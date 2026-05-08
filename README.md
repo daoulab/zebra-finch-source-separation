@@ -119,8 +119,4 @@ The code performs the following steps:
 5. Fits reconstruction hypotheses using non-negative least squares.
 6. Uses a learned decision model trained on synthetic examples to classify each segment as Bird 1 only, Bird 2 only, or Bird 1 + Bird 2.
 7. Reconstructs separated bird-level outputs and evaluates how well their sum explains the mixture.
-8. Outputs time-varying source contribution weights. For one-bird segments, the selected bird receives contribution weight 1 and the other bird receives 0. For two-bird segments, the NNLS gains are saved as raw weights, and energy-normalized contribution weights are computed so that Bird 1 + Bird 2 = 1 for the segment. The input mixture is shown as a reference weight of 1 over time.
 
-## Notes for advisors/reviewers
-
-The repository does not include audio recordings by default. The user should place the required `.wav` files in the `data/` folders or update `config.json` to point to the local recording paths.
