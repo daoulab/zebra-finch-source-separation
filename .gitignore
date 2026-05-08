@@ -4,12 +4,3 @@ __pycache__/
 .venv/
 venv/
 .env
-
-# Local config
-config.json
-
-
-# OS/editor
-.DS_Store
-.vscode/
-.idea/
