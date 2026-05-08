@@ -797,7 +797,7 @@ def process_one_real_syllable(seg, start, bird_dicts, decision_model, seg_idx=No
     pred_int = int(decision_model.predict(x)[0])
     pred_label = int_to_label[pred_int]
     pred_proba = decision_model.predict_proba(x)[0].tolist()
-
+    
     hyps = best_hypotheses(seg, bird_dicts)
     best_b1, best_b2, best_cross = hyps
 
