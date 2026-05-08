@@ -732,7 +732,6 @@ def train_decision_model(bird_dicts, rng):
     clf = Pipeline([
         ("scaler", StandardScaler()),
         ("clf", LogisticRegression(
-            multi_class="multinomial",
             max_iter=3000,
             class_weight="balanced",
             random_state=SEED,
