@@ -8,7 +8,6 @@ and hybrid reconstruction rule:
 - If predicted label is B1_B2:
     reconstruct using best aligned candidate from each bird with NNLS.
 
-This version also improves figure layout and spacing.
 """
 
 import os
